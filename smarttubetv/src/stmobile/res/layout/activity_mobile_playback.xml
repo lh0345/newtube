@@ -117,8 +117,8 @@
                     android:tint="@color/mobile_player_on_video" />
 
                 <!-- paddingEnd must clear the full top-right options row (mobile_player_options):
-                     3 icon buttons * 48dp (no end margin) = 144dp. Otherwise the wrapped
-                     title runs under the leftmost option (cast) icon. -->
+                     the autoplay switch plus three 48dp icon buttons. Otherwise the wrapped
+                     title runs under the leftmost option. -->
                 <TextView
                     android:id="@+id/mobile_player_title"
                     android:layout_width="match_parent"
@@ -128,7 +128,7 @@
                     android:maxLines="2"
                     android:paddingStart="56dp"
                     android:paddingTop="12dp"
-                    android:paddingEnd="148dp"
+                    android:paddingEnd="204dp"
                     android:paddingBottom="12dp"
                     android:shadowColor="#80000000"
                     android:shadowDx="0"
@@ -139,7 +139,7 @@
                     android:textStyle="bold"
                     tools:text="Video title goes here and may wrap onto a second line" />
 
-                <!-- Top-right player options, YouTube-style trio: Cast, Subtitles/CC, and the
+                <!-- Top-right player options: Autoplay, Cast, Subtitles/CC, and the
                      gear. Everything else (quality, speed, PiP, the long tail) lives one level
                      down in the gear's bottom sheet (openPlayerMenu). -->
                 <LinearLayout
@@ -150,6 +150,21 @@
                     android:layout_marginTop="4dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/mobile_player_autoplay"
+                        android:layout_width="56dp"
+                        android:layout_height="@dimen/mobile_player_icon_button"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mobile_player_autoplay"
+                        android:paddingHorizontal="4dp"
+                        android:thumb="@drawable/mobile_player_autoplay_thumb"
+                        app:showText="false"
+                        app:splitTrack="false"
+                        app:switchMinWidth="48dp"
+                        app:thumbTint="@null"
+                        app:track="@drawable/mobile_player_autoplay_track"
+                        app:trackTint="@null" />
 
                     <!-- Cast picker (casting wave): lists DIAL-discovered TVs + paired screens.
                          Route B only for now; see com.newtube.mobile.casting. -->
@@ -332,6 +347,60 @@
 
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/mobile_player_fullscreen_actions"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_gravity="bottom"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:visibility="gone">
+
+                    <ImageButton
+                        android:id="@+id/mobile_player_like"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mobile_watch_like"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_watch_thumb_up_outline"
+                        android:tint="@color/mobile_player_on_video" />
+
+                    <ImageButton
+                        android:id="@+id/mobile_player_dislike"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mobile_watch_dislike"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_watch_thumb_down_outline"
+                        android:tint="@color/mobile_player_on_video" />
+
+                    <ImageButton
+                        android:id="@+id/mobile_player_watch_later"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/add_video_to_watch_later"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_player_playlist_add"
+                        android:tint="@color/mobile_player_on_video" />
+
+                    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/mobile_player_recommendations"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_mobile_player_chapter"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/mobile_player_more_videos"
+                        android:textColor="@color/mobile_player_on_video"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
             </FrameLayout>
 
             <!-- NEWTUBE(seek bar): the seek bar, YouTube-style - outside the controls overlay so that
@@ -347,13 +416,32 @@
 
             <!-- While the bar is dragged: the time under the finger and its chapter, in a pill above
                  the bar (the other controls step aside). -->
-            <TextView
-                android:id="@+id/mobile_player_scrub_chapter"
-                style="@style/MobilePlayerPill"
+            <LinearLayout
+                android:id="@+id/mobile_player_scrub_preview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="bottom|center_horizontal"
                 android:layout_marginBottom="@dimen/mobile_player_scrub_pill_margin"
-                android:visibility="gone"
-                tools:text="2:10:42   Dictionaries" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/mobile_player_scrub_image"
+                    android:layout_width="160dp"
+                    android:layout_height="90dp"
+                    android:background="@drawable/bg_video_badge"
+                    android:clipToOutline="true"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/mobile_player_scrub_chapter"
+                    style="@style/MobilePlayerPill"
+                    android:layout_marginTop="4dp"
+                    tools:text="2:10:42   Dictionaries" />
+            </LinearLayout>
 
             <!-- Top pill: "Release to cancel" while a drag rests where playback was, "2x" while
                  press-and-hold speeds the video up. -->
@@ -647,66 +735,58 @@
                 android:orientation="vertical"
                 android:paddingBottom="24dp">
 
-                <!-- Title -->
-                <TextView
-                    android:id="@+id/mobile_watch_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:paddingHorizontal="@dimen/mobile_watch_content_padding"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="3"
-                    android:textColor="@color/mobile_color_on_surface"
-                    android:textSize="18sp"
-                    tools:text="A great video title that may wrap across a couple of lines" />
-
-                <!-- views + date + expand-description affordance -->
+                <!-- One description tap target and ripple for the title, views and date. -->
                 <LinearLayout
-                    android:id="@+id/mobile_watch_meta_row"
+                    android:id="@+id/mobile_watch_info"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="0dp"
                     android:background="?attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     android:paddingHorizontal="@dimen/mobile_watch_content_padding"
-                    android:paddingVertical="12dp">
+                    android:paddingTop="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/mobile_watch_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-medium"
+                            android:maxLines="3"
+                            android:textColor="@color/mobile_color_on_surface"
+                            android:textSize="18sp"
+                            tools:text="A great video title that may wrap across a couple of lines" />
+
+                        <ImageView
+                            android:id="@+id/mobile_watch_expand"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="@string/mobile_watch_description"
+                            android:src="@drawable/ic_watch_expand" />
+
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/mobile_watch_meta"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:ellipsize="end"
+                        android:gravity="center_vertical"
                         android:maxLines="1"
+                        android:minHeight="48dp"
+                        android:paddingVertical="12dp"
                         android:textColor="@color/mobile_color_on_surface_secondary"
                         android:textSize="14sp"
                         tools:text="1,234,567 views • Jan 1, 2026" />
 
-                    <ImageView
-                        android:id="@+id/mobile_watch_expand"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@string/mobile_watch_description"
-                        android:src="@drawable/ic_watch_expand" />
-
                 </LinearLayout>
-
-                <!-- Expandable description (collapsed by default) -->
-                <TextView
-                    android:id="@+id/mobile_watch_description"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:paddingHorizontal="@dimen/mobile_watch_content_padding"
-                    android:autoLink="web"
-                    android:textColor="@color/mobile_color_on_surface_secondary"
-                    android:textColorLink="@color/mobile_color_link"
-                    android:textSize="14sp"
-                    android:visibility="gone"
-                    tools:text="Video description text..."
-                    tools:visibility="visible" />
 
                 <!-- Actions row: segmented Like|Dislike pill (YouTube-style) + Share + Save.
                      Scrolls horizontally like YouTube's, so a fourth pill (or a wide count) can't

@@ -3,6 +3,18 @@
      the (already localized) shared header_* strings; "You" is ours, so it needs a
      translation or the bar reads "Inicio / Suscripciones / Historial / You". -->
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="mobile_menu_play_next">Reproducir a continuación en la cola</string>
+    <string name="mobile_menu_save_playlist">Guardar en una lista</string>
+    <string name="mobile_menu_download_video">Descargar vídeo</string>
+    <string name="mobile_search_filters">Filtros de búsqueda</string>
+    <string name="mobile_player_autoplay">Reproducción automática</string>
+    <string name="mobile_player_autoplay_on">Reproducción automática activada</string>
+    <string name="mobile_player_autoplay_off">Reproducción automática desactivada</string>
+    <string name="mobile_settings_casting">Transmitir a la TV</string>
+    <string name="mobile_settings_casting_summary">Mostrar los controles y permitir la conexión a televisores. Al desactivar esta opción se desconecta la sesión actual.</string>
+    <string name="mobile_search_apply">Aplicar</string>
+    <string name="mobile_search_prioritize">Priorizar</string>
+    <string name="mobile_search_popularity">Popularidad</string>
     <string name="mobile_nav_you">Tú</string>
     <string name="mobile_you_explore">Explorar</string>
 
@@ -410,6 +422,11 @@
     <string name="mobile_update_channel_name">Actualizaciones de la app</string>
     <string name="mobile_update_channel_desc">Descarga de una actualización de NewTube</string>
     <string name="mobile_theme">Tema</string>
+    <string name="mobile_app_appearance">Apariencia de la app</string>
+    <string name="mobile_appearance_newtube">NewTube (Predeterminado)</string>
+    <string name="mobile_appearance_confirm">Cambiar el nombre y el icono de la app puede requerir reiniciarla. ¿Continuar?</string>
+    <string name="mobile_appearance_launcher_note">El lanzador puede tardar en actualizar el nombre y el icono. Puede que tengas que volver a crear los accesos directos de la pantalla de inicio.</string>
+    <string name="mobile_appearance_error">No se han podido cambiar el nombre y el icono de la app. Vuelve a intentarlo.</string>
     <string name="mobile_theme_system">Predeterminado del sistema</string>
     <string name="mobile_theme_light">Claro</string>
     <string name="mobile_theme_dark">Oscuro</string>
@@ -423,4 +440,10 @@
     <string name="mobile_about_share_text">NewTube, un cliente de YouTube para móviles basado en SmartTube: %1$s</string>
     <string name="sabr_vod_option">Preferir SABR aunque haya enlaces (experimental; próximo vídeo)</string>
     <string name="sabr_vod_stopped">Se ha detenido la reproducción SABR experimental. Pulsa reproducir para reintentar o desactiva SABR en Ajustes.</string>
+    <string name="mobile_player_more_videos">Más vídeos</string>
+    <string name="mobile_player_close_recommendations">Cerrar recomendaciones</string>
+    <string name="mobile_player_no_recommendations">No hay recomendaciones disponibles</string>
+    <string name="mobile_watch_later_remove">Quitar de Ver más tarde</string>
+    <string name="mobile_watch_later_error">No se ha podido actualizar Ver más tarde. Vuelve a intentarlo.</string>
+    <string name="mobile_settings_quality_fixed_intro">Automática se adapta a tu conexión. La resolución elegida se mantiene cuando está disponible; si no, se usa la mejor resolución inferior. Puedes cambiarla para un vídeo desde los ajustes del reproductor.</string>
 </resources>

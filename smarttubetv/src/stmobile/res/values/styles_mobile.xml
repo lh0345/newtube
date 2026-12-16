@@ -250,6 +250,23 @@
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
+    <style name="ThemeOverlay.NewTube.BottomSheetDialog.Description" parent="ThemeOverlay.NewTube.BottomSheetDialog.Player">
+        <item name="android:backgroundDimAmount">0</item>
+    </style>
+
+    <!-- Recommendations float over the playing video in either app theme. -->
+    <style name="ThemeOverlay.NewTube.FullscreenRecommendations" parent="ThemeOverlay.NewTube.BottomSheetDialog.Player">
+        <item name="bottomSheetStyle">@style/Widget.NewTube.FullscreenRecommendations</item>
+        <item name="android:backgroundDimAmount">0.65</item>
+    </style>
+
+    <style name="Widget.NewTube.FullscreenRecommendations" parent="Widget.NewTube.BottomSheet">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:elevation">0dp</item>
+        <item name="paddingTopSystemWindowInsets">false</item>
+        <item name="paddingBottomSystemWindowInsets">false</item>
+    </style>
+
     <!-- NEWTUBE(theme): android:theme of the player's video area (and the mini player), so the
          ripples and default control colours over the video are the dark theme's in both themes.
          values-night/ redefines it empty: there the whole app is already dark, and the player
@@ -378,6 +395,18 @@
     <style name="MobileBottomNavText" parent="TextAppearance.MaterialComponents.Caption">
         <item name="android:textSize">11sp</item>
         <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="MobileBottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">?attr/newtubeColorBackground</item>
+        <item name="itemIconSize">24dp</item>
+        <item name="itemIconTint">@color/mobile_bottom_nav_item</item>
+        <item name="itemTextAppearanceActive">@style/MobileBottomNavText</item>
+        <item name="itemTextAppearanceActiveBoldEnabled">false</item>
+        <item name="itemTextAppearanceInactive">@style/MobileBottomNavText</item>
+        <item name="paddingBottomSystemWindowInsets">true</item>
+        <item name="itemTextColor">@color/mobile_bottom_nav_item</item>
+        <item name="labelVisibilityMode">labeled</item>
     </style>
 
     <!-- Watch-page loading skeleton (alpha-pulsed from code while related videos load). -->
