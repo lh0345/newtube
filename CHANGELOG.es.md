@@ -3,6 +3,89 @@
 Cambios visibles para el usuario, en español. El historial completo de
 versiones anteriores está en [CHANGELOG.md](CHANGELOG.md) (en inglés).
 
+## 1.17.3 — 16-12-2026 — Edición Fork
+
+"Los controles que la app oficial dejó pasar, reunidos en una sola fork." Una
+versión comunitaria basada en NewTube oficial 1.17.2.
+
+### Nuevo
+
+- **Los streams de archivo único ya se reproducen como un solo archivo (#159).**
+  Al activar Ajustes avanzados → Streams de archivo único, se consulta primero
+  la fuente Android Reel revisada, de modo que los vídeos compatibles se
+  reproducen como un archivo multiplexado (itag 18) en lugar de pistas de vídeo
+  y audio separadas. Directos, contenido infantil y recuperación mantienen su
+  prioridad; al desactivar la opción vuelve la reproducción adaptativa. Datos
+  para nerds muestra ahora el itag de la URL de origen (`source itag: 18`), sin
+  confundirlo con los identificadores `1` y `2` del MP4.
+- **Cambia el nombre y el icono del lanzador (#133).** General → Apariencia de
+  la app cambia ambos a la vez entre NewTube y YouTube. El ID de la aplicación
+  y la actividad real del lanzador no cambian, y la elección se conserva tras
+  actualizar.
+- **Recomendaciones, acciones rápidas y capítulos a pantalla completa (#134).**
+  Desliza hacia arriba en el cuarto central del vídeo a pantalla completa o toca
+  el botón para abrir un carrusel de Siguientes mientras sigue la reproducción.
+  Me gusta, No me gusta y Ver más tarde aparecen en los controles a pantalla
+  completa, con Ver más tarde usando la lista WL real. Los capítulos priorizan
+  los metadatos y usan las marcas de tiempo de la descripción como respaldo,
+  con marcadores, salto de capítulos y miniaturas del storyboard al deslizar.
+- **Hoja de descripción seleccionable (#135).** Toca el título, las visitas y
+  la fecha para abrir la descripción debajo del vídeo en vertical o como hoja
+  del reproductor en pantalla completa. Los enlaces se abren con un toque corto,
+  las marcas de tiempo saltan al punto del vídeo y una pulsación larga mantiene
+  la selección nativa de texto.
+- **Filtros de búsqueda verificados y navegación de resultados (#136).** Filtra
+  por tipo de contenido, duración, fecha, relevancia/popularidad y combinaciones
+  Live/4K/HDR. Aplicar envía el borrador una vez y Cancelar conserva la búsqueda
+  activa. Elegir Canal o Lista limpia y desactiva los criterios de vídeo; se
+  excluyen Última hora, ordenar por fecha de subida y Valoración retirados.
+  Búsqueda y Explorar comparten pestañas, los resultados mantienen la navegación
+  inferior y el mini reproductor sigue funcionando al navegar.
+- **Orden del menú de vídeo y menú Más.** El menú presenta las seis acciones
+  principales en el orden de referencia y mueve el resto a Más usando el flujo
+  de diálogos existente.
+- **Se puede desactivar la emisión.** General → Emitir oculta los controles,
+  detiene la detección y el enrutado de sesiones, y conserva las televisiones
+  emparejadas.
+- **Interruptor persistente de reproducción automática.** Una píldora estilo
+  YouTube junto a Emitir, CC y Ajustes usa los modos de reproducción y la cola
+  existentes, con aviso breve al cambiarla.
+
+### Corregido
+
+- **Las resoluciones guardadas quedan fijas.** La resolución elegida en Ajustes
+  fija ese nivel cuando está disponible y baja al mejor nivel compatible sin
+  sobrescribir la elección guardada. Solo Automática adapta. Las elecciones del
+  reproductor valen para el vídeo actual y el vídeo siguiente recupera el valor
+  guardado. Las pistas HLS que comparten ID se emparejan por resolución, familia
+  de códec y fotogramas por segundo.
+- **Cerrar el reproductor con una vista previa ya no falla.** La limpieza de la
+  vista previa del storyboard usa el gestor de peticiones de la aplicación,
+  mientras las cargas normales siguen ligadas a la actividad.
+- **Incluidos los arreglos oficiales de NewTube 1.17.2.** Se conservan el
+  minirreproductor en Android 10 y anteriores, el emparejamiento de IDs HLS
+  repetidos, los directos, la validación de descargas reanudadas, el orden del
+  historial, las sugerencias en Android 7 y 8, Tú → Canales, el bloqueo de
+  capítulos, los avatares de música, DeArrow en Siguientes, la prueba del proxy
+  y las seis traducciones de Weblate.
+
+### Cambios propios de la fork tras la revisión oficial
+
+Estos cambios se enviaron como PR y la revisión oficial los cerró o rechazó;
+siguen incluidos en esta versión de la fork:
+
+| PR | Comportamiento propio | Decisión oficial |
+| --- | --- | --- |
+| #133 | Cambiar nombre e icono del lanzador | Cerrado para mantener NewTube distinto de YouTube. |
+| #134 | Carrusel, acciones y vistas previas de capítulos en pantalla completa | Cerrado para mantener los controles actuales. |
+| #135 | Hoja de descripción seleccionable | Cerrado para mantener la interacción actual de la descripción. |
+| #136 | Filtros de búsqueda y navegación de resultados | Cerrado para mantener el flujo simple de búsqueda. |
+| #137 | Resoluciones guardadas fijas y elecciones por vídeo; emparejamiento de ID HLS | Cerrado; la parte de IDs HLS se adaptó en `01cf051d` manteniendo presets adaptativos, así que la resolución fija queda solo en la fork. |
+| #131 | PR paraguas con lanzador, pantalla completa, descripción, búsqueda, menú de vídeo, emisión y reproducción automática | Cerrado y dividido; el orden del menú, la emisión y la reproducción automática no se integraron. |
+
+El arreglo de archivo único (#159 y `MediaServiceCore` #2) y el codificador de
+filtros de búsqueda (`MediaServiceCore` #1) son PR abiertos, no rechazados.
+
 ## 1.17.2 — 12-12-2026 — Edición Tricicle
 
 Un guiño en silencio a Tricicle para un reproductor que sigue donde lo dejaste.

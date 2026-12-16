@@ -2,6 +2,83 @@
 
 All notable user-facing changes to NewTube, the phone app built on SmartTube.
 
+## 1.17.3 — 2026-12-16 — Fork Edition
+
+"The controls the official app passed on, kept together in one fork." A
+community fork release based on official NewTube 1.17.2.
+
+### New
+
+- **Single-file streams now play as one file (#159).** Turning on Advanced →
+  Single-file streams asks the reviewed Android Reel source first, so supported
+  videos play as a muxed file (itag 18) instead of separate video and audio
+  tracks. Live, kids and recovery ordering keep their priority, and turning the
+  setting off returns to adaptive playback. Stats for nerds now also shows the
+  source URL's itag (`source itag: 18`); the MP4's `1` and `2` track IDs stay
+  separate from it.
+- **Switch the launcher name and icon (#133).** General → App appearance changes
+  both together between NewTube and YouTube. The application ID and real
+  launcher activity stay the same, and the choice survives updates.
+- **Fullscreen recommendations, quick actions and chapter previews (#134).**
+  Swipe up in the middle quarter of the fullscreen video or tap the button to
+  open an Up next carousel while playback continues. Like, Dislike and Watch
+  Later sit on the fullscreen controls, with Watch Later tracking the actual WL
+  playlist. Chapters come from metadata first with description timestamps as a
+  fallback, with chapter markers, chapter seeking and storyboard thumbnails
+  while scrubbing.
+- **Selectable description sheet (#135).** Tap the title, views and date area to
+  open the description below the video in portrait or as a player sheet in
+  fullscreen. Links open on a short tap, timestamps seek in the current video,
+  and long presses keep native text selection without starting a link drag.
+- **Verified search filters and results navigation (#136).** Filter search by
+  content type, duration, date, relevance/popularity and Live/4K/HDR
+  combinations. Apply submits the draft once and Cancel keeps the active
+  search. Channel and Playlist selection clears and disables video-only
+  criteria; retired Last hour, upload-date sorting and Rating options are
+  excluded. Search and Browse share enabled tabs, results keep the bottom
+  navigation, and mini playback continues while navigating.
+- **Video action order and More menu.** The video menu presents the six primary
+  actions in reference order and moves remaining actions into More through the
+  existing dialog stack.
+- **Casting can be disabled.** General → Casting hides the cast controls and
+  stops discovery and session routing while keeping paired TVs saved.
+- **Persistent autoplay switch.** A YouTube-style pill sits beside Cast, CC and
+  Settings, uses the existing playback modes and queue policy, and shows
+  transient feedback when toggled.
+
+### Fixed
+
+- **Saved resolutions stay fixed.** A resolution chosen in Settings pins that
+  rung when available and falls back to the best supported lower rung without
+  overwriting the saved choice. Only Auto adapts. Picks in the player apply to
+  the current video and the saved default returns on the next video. HLS tracks
+  that reuse a format ID are matched by resolution, codec family and frame rate.
+- **Closing a player with a scrub preview no longer crashes.** Storyboard
+  preview cleanup uses the application request manager while normal preview
+  loads stay bound to the activity.
+- **Included official NewTube 1.17.2 fixes.** The mini-player fix for Android
+  10 and earlier, repeated HLS ID matching, live DVR updates, resumed download
+  validation, watch history ordering, search suggestions on Android 7 and 8,
+  Channels navigation, chapter tap guard, music avatars, DeArrow updates in Up
+  next, proxy testing and six Weblate translation updates are all preserved.
+
+### Fork extras kept after upstream review
+
+These fork changes were submitted upstream and passed or closed; they remain in
+this fork release:
+
+| PR | Fork-only behavior | Upstream decision |
+| --- | --- | --- |
+| #133 | Launcher name and icon switch | Closed to keep NewTube visually distinct from YouTube. |
+| #134 | Fullscreen carousel, actions and chapter previews | Closed to keep the current fullscreen controls. |
+| #135 | Selectable description sheet | Closed to keep the current description interaction. |
+| #136 | Search filters and results navigation | Closed to keep the simpler search flow. |
+| #137 | Fixed saved resolutions and per-video picks; HLS reused-ID matching | Closed; upstream adapted the reused-ID matching in `01cf051d` and kept adaptive presets, so the fixed-resolution behavior remains fork-only. |
+| #131 | Umbrella PR with launcher, fullscreen, description, search, video menu, casting toggle and autoplay switch | Closed and split; menu ordering, casting toggle and autoplay were not merged upstream. |
+
+The single-file fix (#159 and `MediaServiceCore` #2) and search filter encoder
+(`MediaServiceCore` #1) are open upstream PRs, not rejected changes.
+
 ## 1.17.2 — 2026-12-12 — Tricicle Edition
 
 A quiet nod to Tricicle for a player that can pick up where it left off.
